@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Contacto de Memotest Discografía Redonda">
+        <title>Contacto - Memotest Discografía Redonda</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../css/normalizar.css">
+        <link rel="stylesheet" href="../css/estilos.css">
+        <link rel="stylesheet" href="../css/modal.css">
+        <link rel="stylesheet" href="../css/adaptable.css">
+        <link rel="stylesheet" href="../css/preferencias.css">
+    </head>
+    <body>
+        <div id="preferencias" class="preferencias" data-audio-base="../assets/audio/" role="group" aria-label="Preferencias de visualización y sonido">
+            <button type="button" id="boton-tema" class="boton boton-secundario" aria-pressed="false">Tema oscuro</button>
+            <button type="button" id="boton-sonido" class="boton boton-secundario" aria-pressed="false">Sonido desactivado</button>
+            <p id="aviso-preferencias" role="status"></p>
+        </div>
+        <div class="pagina-contacto">
+            <header class="encabezado">
+                <div class="logo">
+                    <img src="../assets/images/logo/logo-redondos.png" alt="Logo de Los Redondos">
+                </div>
+                <div class="titulo-principal">
+                    <h1>Contacto</h1>
+                    <p>Memotest Discografía Redonda</p>
+                </div>
+            </header>
+            <main class="contenido-contacto">
+                <section class="seccion-contacto">
+                    <h2>Contactate con nosotros</h2>
+                    <p>Si tenés alguna consulta, sugerencia o comentario sobre el proyecto, completá el formulario para preparar un correo. Se intentará abrir tu aplicación de correo con tu consulta dirigida a pedromarcelo.cabral@alumnos.uai.edu.ar. Solo tendrás que confirmar el envío desde allí.</p>
+                    <form id="formulario-contacto" novalidate>
+                        <div class="campo-formulario campo-contacto">
+                            <label for="nombre-contacto">Nombre</label>
+                            <input type="text" id="nombre-contacto" name="nombre-contacto" autocomplete="name">
+                            <p id="error-nombre-contacto" class="mensaje-error"></p>
+                        </div>
+                        <div class="campo-formulario campo-contacto">
+                            <label for="email-contacto">Mail</label>
+                            <input type="email" id="email-contacto" name="email-contacto" autocomplete="email">
+                            <p id="error-email-contacto" class="mensaje-error"></p>
+                        </div>
+                        <div class="campo-formulario campo-contacto">
+                            <label for="mensaje-contacto">Mensaje</label>
+                            <textarea id="mensaje-contacto" name="mensaje-contacto" rows="6"></textarea>
+                            <p id="error-mensaje-contacto" class="mensaje-error"></p>
+                        </div>
+                        <button type="submit" id="boton-enviar-contacto" class="boton boton-principal">Enviar mensaje</button>
+                        <p id="resultado-contacto" role="status"></p>
+                    </form>
+                </section>
+            </main>
+            <footer class="pie-pagina">
+                <nav class="navegacion-pie" aria-label="Navegación del sitio">
+                    <a href="../index.html">Volver al juego</a>
+                    <a href="https://github.com/CabralPedro1/cabral_pedro_daw_examen_final" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://cabralpedro1.github.io/cabral_pedro_daw_examen_final/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+                </nav>
+                <p>Memotest Discografía Redonda - 2026</p>
+            </footer>
+        </div>
+        <script src="../js/validaciones.js"></script>
+        <script src="../js/contacto.js"></script>
+        <script src="../js/preferencias.js"></script>
+    </body>
+</html>

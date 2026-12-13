@@ -1,0 +1,165 @@
+/* Preferencias compartidas entre el juego y Contacto. */
+:root {
+    --rojo: #ef7880;
+    --rojo-intenso: #fa9298;
+    --gris-suave: #aaaaaa;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.preferencias {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--gris-borde);
+    background: var(--negro-suave);
+}
+
+.preferencias .boton {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.9rem;
+}
+
+#aviso-preferencias:empty {
+    display: none;
+}
+
+#aviso-preferencias {
+    flex-basis: 100%;
+    font-size: 0.9rem;
+}
+
+.opcion-modo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--blanco);
+}
+
+.opcion-modo input {
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.ayuda-modo {
+    font-size: 0.9rem;
+}
+
+.opcion-dificultad.seleccionada::after {
+    color: var(--blanco);
+    font-size: 0.85rem;
+    content: '✓ Seleccionado';
+}
+
+.opcion-dificultad:disabled {
+    cursor: default;
+}
+
+.estado-juego {
+    width: 100%;
+    max-width: 820px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+#estado-turno {
+    min-height: 1.25rem;
+}
+
+.reglas-puntaje summary {
+    color: var(--rojo);
+    cursor: pointer;
+}
+
+.reglas-puntaje[open] {
+    padding: 0.75rem;
+    border: 1px solid var(--gris-borde);
+    background: var(--negro-suave);
+    text-align: left;
+}
+
+.reglas-puntaje p + p {
+    margin-top: 0.5rem;
+}
+
+.carta.girada {
+    outline: 2px solid var(--rojo);
+    outline-offset: 1px;
+}
+
+.carta.incorrecta {
+    outline-style: dashed;
+}
+
+.carta.encontrada::after, .carta.incorrecta::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    padding: 0 0.15rem;
+    border-radius: 0 0 0 3px;
+    background: #ffffff;
+    color: #161616;
+    font: bold 0.85rem Arial, sans-serif;
+    pointer-events: none;
+}
+
+.carta.encontrada::after {
+    content: '✓';
+}
+
+.carta.incorrecta::after {
+    content: '×';
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--rojo);
+    outline-offset: 3px;
+}
+
+.tema-claro {
+    --negro: #faf5ef;
+    --negro-suave: #ffffff;
+    --gris-oscuro: #f1e7df;
+    --gris-borde: #8b7770;
+    --rojo-oscuro: #761c25;
+    --rojo: #9b1c2c;
+    --rojo-intenso: #9b1c2c;
+    --blanco: #251b19;
+    --gris-texto: #493b36;
+    --gris-suave: #66534b;
+    background: var(--negro);
+}
+
+.tema-claro .pantalla-inicial, .tema-claro .pantalla-juego, .tema-claro .pagina-contacto {
+    background: var(--negro);
+}
+
+.tema-claro .encabezado, .tema-claro .encabezado-juego, .tema-claro .configuracion-juego, .tema-claro .estadistica, .tema-claro .tablero, .tema-claro .contenido-modal, .tema-claro .carta-dorso, .tema-claro .opcion-dificultad {
+    background: var(--negro-suave);
+}
+
+.tema-claro .opcion-dificultad.seleccionada, .tema-claro .opcion-dificultad:hover, .tema-claro .boton-secundario:hover {
+    background: #f4dfd7;
+}
+
+.tema-claro .boton-principal {
+    color: #ffffff;
+}
+
+.tema-claro .mensaje-error {
+    color: #a51d2d;
+}
+
+@media (max-width: 480px) {
+    .preferencias {
+        justify-content: center;
+    }
+
+}

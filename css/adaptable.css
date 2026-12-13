@@ -1,0 +1,315 @@
+.informacion-jugador {
+    min-width: 0;
+}
+
+.informacion-jugador p {
+    overflow-wrap: anywhere;
+}
+
+#jugador-actual {
+    display: inline-block;
+    max-width: 14rem;
+    overflow: hidden;
+    vertical-align: bottom;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.resultado-final span, .informacion-ranking {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.contenido-modal {
+    animation: entrada-carta 0.2s ease both;
+}
+
+.pantalla-inicial {
+    animation: entrada-carta 0.3s ease both;
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--blanco);
+    outline-offset: 3px;
+}
+
+@keyframes entrada-carta {
+    from {
+        transform: translateY(6px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+}
+
+/* Ajustes del alto disponible en escritorio. */
+@media (min-width: 769px) {
+    .pantalla-juego {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .encabezado-juego {
+        gap: 1rem;
+        padding: 0.65rem 2rem;
+    }
+
+    .identidad-juego h1 {
+        font-size: 1.5rem;
+    }
+
+    .contenido-juego {
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .estadistica {
+        padding: 0.35rem;
+        min-width: 0;
+    }
+
+    .acciones-juego .boton {
+        padding: 0.45rem 1rem;
+    }
+
+    .tablero-contenedor h2 {
+        margin-bottom: 0.4rem;
+        font-size: 1.3rem;
+    }
+
+    body > .pie-pagina {
+        padding: 0.65rem 2rem;
+    }
+
+    /* Reservar espacio para encabezado, controles y pie; permitir desplazamiento si la ventana no alcanza para cartas de al menos 32px. */
+    .tablero {
+        max-width: min(820px, max(184px, calc(100vh - 24rem)));
+    }
+
+    .tablero[data-columnas="5"] {
+        max-width: min(820px, max(226px, calc((100vh - 24rem - 56px) * 1.25 + 66px)));
+    }
+
+    .tablero[data-columnas="6"] {
+        max-width: min(820px, max(268px, calc(100vh - 24rem)));
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contenido-modal, .pantalla-inicial {
+        animation: none;
+    }
+
+    .carta-contenido {
+        transition: none;
+    }
+
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    /* ENCABEZADO GENERAL */
+    .encabezado {
+        flex-direction: column;
+        min-height: auto;
+        padding: 2rem 1.5rem;
+    }
+
+    .titulo-principal h1 {
+        font-size: 3rem;
+    }
+
+    .titulo-principal p {
+        font-size: 1.1rem;
+    }
+
+    /* PANTALLA INICIAL */
+    .contenido-inicial {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .opciones-dificultad {
+        flex-direction: column;
+    }
+
+    .opcion-dificultad {
+        width: 100%;
+    }
+
+    /* PIE DE PÁGINA */
+    .pie-pagina {
+        flex-direction: column;
+        justify-content: center;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    /* ENCABEZADO DEL JUEGO */
+    .encabezado-juego {
+        flex-direction: column;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .informacion-jugador {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* ESTADÍSTICAS */
+    .estadistica {
+        min-width: 100px;
+    }
+
+    /* TABLERO */
+    .tablero {
+        --separacion: 7px;
+        padding: 8px;
+    }
+
+    /* CONTACTO */
+    .contenido-contacto {
+        padding: 2.5rem 1.5rem 3rem;
+    }
+
+    .seccion-contacto h2 {
+        font-size: 2.2rem;
+    }
+
+    .campo-contacto {
+        max-width: 100%;
+    }
+
+    .pagina-contacto .pie-pagina {
+        padding: 1.5rem;
+    }
+
+}
+
+/* CELULAR */
+@media (max-width: 480px) {
+    /* GENERAL */
+    .logo img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .titulo-principal h1 {
+        font-size: 2.5rem;
+    }
+
+    .titulo-principal p {
+        font-size: 0.95rem;
+    }
+
+    /* PANTALLA INICIAL */
+    .contenido-inicial {
+        padding: 2rem 1rem;
+    }
+
+    .configuracion-juego {
+        padding: 1.5rem;
+    }
+
+    .bienvenida h2 {
+        font-size: 2rem;
+    }
+
+    /* JUEGO */
+    .contenido-juego {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .identidad-juego h1 {
+        font-size: 1.6rem;
+    }
+
+    /* ESTADÍSTICAS */
+    .estadisticas {
+        gap: 0.4rem;
+    }
+
+    .estadistica {
+        min-width: 70px;
+        padding: 0.5rem;
+    }
+
+    .etiqueta-estadistica {
+        letter-spacing: 0.03rem;
+        font-size: 0.65rem;
+    }
+
+    .valor-estadistica {
+        font-size: 1rem;
+    }
+
+    /* ACCIONES */
+    .acciones-juego {
+        flex-direction: column;
+    }
+
+    .acciones-juego .boton {
+        width: 100%;
+    }
+
+    /* TABLERO */
+    .tablero {
+        --separacion: 4px;
+        padding: 5px;
+    }
+
+    .carta-frente, .carta-dorso {
+        border-width: 1px;
+    }
+
+    /* MODALES */
+    .contenido-modal {
+        padding: 1.5rem;
+    }
+
+    .contenido-modal h2 {
+        font-size: 1.8rem;
+    }
+
+    .acciones-modal {
+        flex-direction: column;
+    }
+
+    .acciones-modal .boton {
+        width: 100%;
+    }
+
+    /* RANKING */
+    .controles-ranking {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controles-ranking select {
+        width: 100%;
+    }
+
+    /* CONTACTO */
+    .seccion-contacto h2 {
+        font-size: 1.9rem;
+    }
+
+    .campo-contacto input {
+        height: 46px;
+    }
+
+    .campo-contacto textarea {
+        min-height: 120px;
+    }
+
+    .pagina-contacto .navegacion-pie {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+}

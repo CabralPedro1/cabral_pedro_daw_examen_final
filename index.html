@@ -1,807 +1,253 @@
 <!DOCTYPE html>
 <html lang="es">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Memotest Discografía Redonda"
-    >
-
-    <title>
-        Memotest Discografía Redonda
-    </title>
-
-
-    <!-- GOOGLE FONT -->
-
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
-
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- CSS -->
-
-    <link
-        rel="stylesheet"
-        href="css/reset.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="css/styles.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="css/game.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="css/modal.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="css/responsive.css"
-    >
-
-</head>
-
-
-<body>
-
-
-    <!-- =========================================
-         PANTALLA INICIAL
-         ========================================= -->
-
-    <div
-        id="pantalla-inicial"
-        class="pantalla-inicial"
-    >
-
-        <header class="encabezado">
-
-            <div class="logo">
-
-                <img
-                    src="assets/images/logo/logo-redondos.png"
-                    alt="Logo de Los Redondos"
-                >
-
-            </div>
-
-
-            <div class="titulo-principal">
-
-                <h1>
-                    Memotest
-                </h1>
-
-                <p>
-                    Discografía Redonda
-                </p>
-
-            </div>
-
-        </header>
-
-
-        <main id="contenido-inicial" class="contenido-inicial">
-
-            <section class="bienvenida">
-
-                <h2>
-                    Completá la colección
-                </h2>
-
-                <p>
-                    Encontrá todas las tapas y completá
-                    la discografía.
-                </p>
-
-            </section>
-
-
-            <section class="configuracion-juego">
-
-                <form id="formulario-inicio">
-
-
-                    <!-- NOMBRE -->
-
-                    <div class="campo-formulario">
-
-                        <label for="nombre-jugador">
-                            Nombre del jugador
-                        </label>
-
-                        <input
-                            type="text"
-                            id="nombre-jugador"
-                            name="nombre-jugador"
-                            autocomplete="off"
-                        >
-
-                        <p
-                            id="error-nombre"
-                            class="mensaje-error"
-                        ></p>
-
-                    </div>
-
-
-                    <!-- DIFICULTAD -->
-
-                    <fieldset class="seleccion-dificultad">
-
-                        <legend>
-                            Seleccioná la dificultad
-                        </legend>
-
-
-                        <div class="opciones-dificultad">
-
-
-                            <button
-                                type="button"
-                                class="opcion-dificultad"
-                                data-dificultad="facil"
-                            >
-
-                                <span class="nombre-dificultad">
-                                    Fácil
-                                </span>
-
-                                <span class="cantidad-pares">
-                                    8 pares
-                                </span>
-
-                            </button>
-
-
-                            <button
-                                type="button"
-                                class="opcion-dificultad"
-                                data-dificultad="medio"
-                            >
-
-                                <span class="nombre-dificultad">
-                                    Medio
-                                </span>
-
-                                <span class="cantidad-pares">
-                                    10 pares
-                                </span>
-
-                            </button>
-
-
-                            <button
-                                type="button"
-                                class="opcion-dificultad"
-                                data-dificultad="dificil"
-                            >
-
-                                <span class="nombre-dificultad">
-                                    Difícil
-                                </span>
-
-                                <span class="cantidad-pares">
-                                    18 pares
-                                </span>
-
-                            </button>
-
-
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Memotest Discografía Redonda">
+        <title>Memotest Discografía Redonda</title>
+        <!-- Tipografía externa; Arial se usa como alternativa si no carga. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <!-- El orden de carga permite aplicar ajustes responsive y de tema sobre la base. -->
+        <link rel="stylesheet" href="css/normalizar.css">
+        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="stylesheet" href="css/juego.css">
+        <link rel="stylesheet" href="css/modal.css">
+        <link rel="stylesheet" href="css/adaptable.css">
+        <link rel="stylesheet" href="css/preferencias.css">
+    </head>
+    <body>
+        <div id="preferencias" class="preferencias" data-audio-base="assets/audio/" role="group" aria-label="Preferencias de visualización y sonido">
+            <button type="button" id="boton-tema" class="boton boton-secundario" aria-pressed="false">Tema oscuro</button>
+            <button type="button" id="boton-sonido" class="boton boton-secundario" aria-pressed="false">Sonido desactivado</button>
+            <p id="aviso-preferencias" role="status"></p>
+        </div>
+        <!-- PANTALLA INICIAL -->
+        <div id="pantalla-inicial" class="pantalla-inicial">
+            <header class="encabezado">
+                <div class="logo">
+                    <img src="assets/images/logo/logo-redondos.png" alt="Logo de Los Redondos">
+                </div>
+                <div class="titulo-principal">
+                    <h1>Memotest</h1>
+                    <p>Discografía Redonda</p>
+                </div>
+            </header>
+            <main id="contenido-inicial" class="contenido-inicial">
+                <section class="bienvenida">
+                    <h2>Completá la colección</h2>
+                    <p>Encontrá todas las tapas y completá la discografía.</p>
+                </section>
+                <section class="configuracion-juego">
+                    <form id="formulario-inicio">
+                        <!-- NOMBRE -->
+                        <div class="campo-formulario">
+                            <label for="nombre-jugador">Nombre del jugador</label>
+                            <input type="text" id="nombre-jugador" name="nombre-jugador" autocomplete="off">
+                            <p id="error-nombre" class="mensaje-error"></p>
                         </div>
-
-
-                        <p
-                            id="error-dificultad"
-                            class="mensaje-error"
-                        ></p>
-
-                    </fieldset>
-
-
-                    <!-- COMENZAR -->
-
-                    <button
-                        type="submit"
-                        id="boton-comenzar"
-                        class="boton boton-principal"
-                    >
-                        Comenzar
-                    </button>
-
-
-                </form>
-
-            </section>
-
-        </main>
-
-    </div>
-
-
-
-    <!-- =========================================
-         PANTALLA DEL JUEGO
-         ========================================= -->
-
-    <div
-        id="pantalla-juego"
-        class="pantalla-juego oculto"
-    >
-
-
-        <header class="encabezado-juego">
-
-            <div class="identidad-juego">
-
-                <h1>
-                    Memotest Discografía Redonda
-                </h1>
-
-            </div>
-
-
-            <div class="informacion-jugador">
-
-                <p>
-                    Jugador:
-                    <span id="jugador-actual"></span>
-                </p>
-
-                <p>
-                    Nivel:
-                    <span id="nivel-actual"></span>
-                </p>
-
-            </div>
-
-        </header>
-
-
-
-        <main id="contenido-juego" class="contenido-juego" hidden>
-
-
-            <!-- ESTADÍSTICAS -->
-
-            <section class="estadisticas">
-
-
-                <div class="estadistica">
-
-                    <span class="etiqueta-estadistica">
-                        Tiempo
-                    </span>
-
-                    <span
-                        id="tiempo"
-                        class="valor-estadistica"
-                    >
-                        00:00
-                    </span>
-
-                </div>
-
-
-                <div class="estadistica">
-
-                    <span class="etiqueta-estadistica">
-                        Puntaje
-                    </span>
-
-                    <span
-                        id="puntaje"
-                        class="valor-estadistica"
-                    >
-                        0
-                    </span>
-
-                </div>
-
-
-                <div class="estadistica">
-
-                    <span class="etiqueta-estadistica">
-                        Intentos
-                    </span>
-
-                    <span
-                        id="intentos"
-                        class="valor-estadistica"
-                    >
-                        0
-                    </span>
-
-                </div>
-
-
-                <div class="estadistica">
-
-                    <span class="etiqueta-estadistica">
-                        Errores
-                    </span>
-
-                    <span
-                        id="errores"
-                        class="valor-estadistica"
-                    >
-                        0
-                    </span>
-
-                </div>
-
-
-                <div class="estadistica">
-
-                    <span class="etiqueta-estadistica">
-                        Pares
-                    </span>
-
-                    <span
-                        id="pares-encontrados"
-                        class="valor-estadistica"
-                    >
-                        0 / 0
-                    </span>
-
-                </div>
-
-
-            </section>
-
-
-
-            <!-- ACCIONES -->
-
-            <section class="acciones-juego">
-
-
-                <!-- IMPORTANTE:
-                     Este ID es distinto al Ranking
-                     del modal de victoria. -->
-
-                <button
-                    type="button"
-                    id="boton-ranking-juego"
-                    class="boton boton-secundario"
-                >
-                    Ranking
-                </button>
-
-
-                <button
-                    type="button"
-                    id="boton-reiniciar"
-                    class="boton boton-secundario"
-                >
-                    Reiniciar
-                </button>
-
-
-            </section>
-
-
-
-            <!-- TABLERO -->
-
-            <section class="tablero-contenedor">
-
-                <h2>
-                    Encontrá los pares
-                </h2>
-
-                <div
-                    id="tablero"
-                    class="tablero"
-                ></div>
-
-            </section>
-
-
-        </main>
-
-
-
-
-
-    </div>
-
-
-
-    <!-- =========================================
-         MODAL DE VICTORIA
-         ========================================= -->
-
-    <div
-        id="modal-victoria"
-        class="modal oculto"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="titulo-victoria"
-    >
-
-        <div class="contenido-modal">
-
-
-            <h2 id="titulo-victoria">
-                ¡Partida completada!
-            </h2>
-
-
-            <p>
-                Encontraste todos los pares.
-            </p>
-
-
-            <p id="aviso-almacenamiento" role="status"></p>
-
-            <div class="resultado-final">
-
-
-                <p>
-                    Nombre:
-                    <span id="resultado-nombre"></span>
-                </p>
-
-
-                <p>
-                    Nivel:
-                    <span id="resultado-nivel"></span>
-                </p>
-
-
-                <p>
-                    Tiempo:
-                    <span id="resultado-tiempo"></span>
-                </p>
-
-
-                <p>
-                    Intentos:
-                    <span id="resultado-intentos"></span>
-                </p>
-
-
-                <p>
-                    Errores:
-                    <span id="resultado-errores"></span>
-                </p>
-
-
-                <p>
-                    Puntaje:
-                    <span id="resultado-puntaje"></span>
-                </p>
-
-
-            </div>
-
-
-            <div class="acciones-modal">
-
-
-                <button
-                    type="button"
-                    id="boton-nueva-partida"
-                    class="boton boton-principal"
-                >
-                    Nueva partida
-                </button>
-
-
-                <button
-                    type="button"
-                    id="boton-volver-inicio"
-                    class="boton boton-secundario"
-                >
-                    Volver al inicio
-                </button>
-
-
-                <!-- Este es el Ranking del
-                     resultado final -->
-
-                <button
-                    type="button"
-                    id="boton-ranking"
-                    class="boton boton-secundario"
-                >
-                    Ranking
-                </button>
-
-
-            </div>
-
-
+                        <label class="opcion-modo" for="modo-progresivo">
+                            <input type="checkbox" id="modo-progresivo">
+                            Recorrido progresivo: Fácil → Medio → Difícil
+                        </label>
+                        <p class="ayuda-modo">En el recorrido se acumulan los puntos. Reiniciar repite el nivel actual; abandonar descarta el recorrido incompleto.</p>
+                        <!-- DIFICULTAD -->
+                        <fieldset class="seleccion-dificultad">
+                            <legend>Seleccioná la dificultad</legend>
+                            <div class="opciones-dificultad">
+                                <button type="button" class="opcion-dificultad" data-dificultad="facil">
+                                    <span class="nombre-dificultad">Fácil</span>
+                                    <span class="cantidad-pares">8 pares</span>
+                                </button>
+                                <button type="button" class="opcion-dificultad" data-dificultad="medio">
+                                    <span class="nombre-dificultad">Medio</span>
+                                    <span class="cantidad-pares">10 pares</span>
+                                </button>
+                                <button type="button" class="opcion-dificultad" data-dificultad="dificil">
+                                    <span class="nombre-dificultad">Difícil</span>
+                                    <span class="cantidad-pares">18 pares</span>
+                                </button>
+                            </div>
+                            <p id="error-dificultad" class="mensaje-error"></p>
+                        </fieldset>
+                        <!-- COMENZAR -->
+                        <button type="submit" id="boton-comenzar" class="boton boton-principal">Comenzar</button>
+                    </form>
+                </section>
+            </main>
         </div>
-
-    </div>
-
-
-
-    <!-- =========================================
-         MODAL DE RANKING
-         ========================================= -->
-
-    <div
-        id="modal-ranking"
-        class="modal oculto"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="titulo-ranking"
-    >
-
-        <div class="contenido-modal">
-
-
-            <h2 id="titulo-ranking">
-                Ranking
-            </h2>
-
-
-            <div class="controles-ranking">
-
-                <label for="orden-ranking">
-                    Ordenar por
-                </label>
-
-
-                <select id="orden-ranking">
-
-                    <option value="puntaje">
-                        Puntaje
-                    </option>
-
-                    <option value="fecha">
-                        Fecha
-                    </option>
-
-                    <option value="duracion">
-                        Duración
-                    </option>
-
-                    <option value="nivel">
-                        Nivel
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <p id="aviso-ranking" role="status"></p>
-
-            <div
-                id="lista-ranking"
-                class="lista-ranking"
-            ></div>
-
-
-            <div class="acciones-modal">
-
-
-                <button
-                    type="button"
-                    id="boton-borrar-ranking"
-                    class="boton boton-secundario"
-                >
-                    Borrar historial
-                </button>
-
-
-                <button
-                    type="button"
-                    id="boton-cerrar-ranking"
-                    class="boton boton-secundario"
-                >
-                    Cerrar
-                </button>
-
-
-            </div>
-
-
+        <!-- PANTALLA DEL JUEGO -->
+        <div id="pantalla-juego" class="pantalla-juego oculto">
+            <header class="encabezado-juego">
+                <div class="identidad-juego">
+                    <h1>Memotest Discografía Redonda</h1>
+                </div>
+                <div class="informacion-jugador">
+                    <p>
+                        Jugador:
+                        <span id="jugador-actual"></span>
+                    </p>
+                    <p>
+                        Nivel:
+                        <span id="nivel-actual"></span>
+                    </p>
+                </div>
+            </header>
+            <main id="contenido-juego" class="contenido-juego" hidden>
+                <!-- ESTADÍSTICAS -->
+                <section class="estadisticas">
+                    <div class="estadistica">
+                        <span class="etiqueta-estadistica">Tiempo</span>
+                        <span id="tiempo" class="valor-estadistica">00:00</span>
+                    </div>
+                    <div class="estadistica">
+                        <span class="etiqueta-estadistica">Puntaje</span>
+                        <span id="puntaje" class="valor-estadistica">0</span>
+                    </div>
+                    <div class="estadistica">
+                        <span class="etiqueta-estadistica">Intentos</span>
+                        <span id="intentos" class="valor-estadistica">0</span>
+                    </div>
+                    <div class="estadistica">
+                        <span class="etiqueta-estadistica">Errores</span>
+                        <span id="errores" class="valor-estadistica">0</span>
+                    </div>
+                    <div class="estadistica">
+                        <span class="etiqueta-estadistica">Pares</span>
+                        <span id="pares-encontrados" class="valor-estadistica">0 / 0</span>
+                    </div>
+                </section>
+                <!-- ACCIONES -->
+                <section class="acciones-juego">
+                    <!-- IMPORTANTE: Este ID es distinto al Ranking del modal de victoria. -->
+                    <button type="button" id="boton-ranking-juego" class="boton boton-secundario">Ranking</button>
+                    <button type="button" id="boton-reiniciar" class="boton boton-secundario">Reiniciar</button>
+                </section>
+                <div class="estado-juego">
+                    <p id="resumen-recorrido"></p>
+                    <p id="estado-turno" role="status" aria-live="polite"></p>
+                    <details class="reglas-puntaje">
+                        <summary>¿Cómo se calcula el puntaje?</summary>
+                        <p>Cada par suma 100. Desde el segundo acierto consecutivo, el bonus aumenta de 20 en 20 hasta 100 por par. Un error corta la racha.</p>
+                        <p>Errores: 10 / 20 / 30 según nivel, multiplicados por la racha de errores (máximo ×3). Un acierto reinicia esa penalización. El puntaje nunca baja de cero.</p>
+                        <p>Al ganar: +300; rapidez: máximo entre 0 y (pares × 10 − segundos); precisión: máximo entre 0 y (200 − intentos extra × 20). Intentos extra = intentos − pares.</p>
+                    </details>
+                </div>
+                <!-- TABLERO -->
+                <section class="tablero-contenedor">
+                    <h2>Encontrá los pares</h2>
+                    <div id="tablero" class="tablero"></div>
+                </section>
+            </main>
         </div>
-
-    </div>
-
-
-
-    <!-- =========================================
-         MODAL CONFIRMAR BORRADO
-         ========================================= -->
-
-    <div
-        id="modal-confirmar-borrado"
-        class="modal oculto"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="titulo-borrar-ranking"
-    >
-
-        <div class="contenido-modal">
-
-
-            <h2 id="titulo-borrar-ranking">
-                ¿Borrar ranking?
-            </h2>
-
-
-            <p>
-                Se eliminarán todos los resultados
-                guardados. Esta acción no se puede deshacer.
-            </p>
-
-
-            <div class="acciones-modal">
-
-
-                <button
-                    type="button"
-                    id="boton-confirmar-borrado"
-                    class="boton boton-principal"
-                >
-                    Borrar historial
-                </button>
-
-
-                <button
-                    type="button"
-                    id="boton-cancelar-borrado"
-                    class="boton boton-secundario"
-                >
-                    Cancelar
-                </button>
-
-
+        <!-- MODAL DE VICTORIA -->
+        <div id="modal-victoria" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-victoria">
+            <div class="contenido-modal">
+                <h2 id="titulo-victoria">¡Partida completada!</h2>
+                <p id="resumen-victoria">Encontraste todos los pares.</p>
+                <p id="detalle-puntaje"></p>
+                <p id="aviso-almacenamiento" role="status"></p>
+                <div class="resultado-final">
+                    <p>
+                        Nombre:
+                        <span id="resultado-nombre"></span>
+                    </p>
+                    <p>
+                        Nivel:
+                        <span id="resultado-nivel"></span>
+                    </p>
+                    <p>
+                        Tiempo:
+                        <span id="resultado-tiempo"></span>
+                    </p>
+                    <p>
+                        Intentos:
+                        <span id="resultado-intentos"></span>
+                    </p>
+                    <p>
+                        Errores:
+                        <span id="resultado-errores"></span>
+                    </p>
+                    <p>
+                        Puntaje:
+                        <span id="resultado-puntaje"></span>
+                    </p>
+                </div>
+                <div class="acciones-modal">
+                    <button type="button" id="boton-siguiente-nivel" class="boton boton-principal" hidden>Continuar al siguiente nivel</button>
+                    <button type="button" id="boton-nueva-partida" class="boton boton-principal">Nueva partida</button>
+                    <button type="button" id="boton-volver-inicio" class="boton boton-secundario">Volver al inicio</button>
+                    <!-- Este es el Ranking del resultado final -->
+                    <button type="button" id="boton-ranking" class="boton boton-secundario">Ranking</button>
+                </div>
             </div>
-
-
         </div>
-
-    </div>
-
-
-
-    <!-- =========================================
-         MODAL DE REINICIO
-         ========================================= -->
-
-    <div
-        id="modal-reinicio"
-        class="modal oculto"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="titulo-reinicio"
-    >
-
-        <div class="contenido-modal">
-
-
-            <h2 id="titulo-reinicio">
-                ¿Qué querés hacer con la partida?
-            </h2>
-
-
-            <p>
-                Si reiniciás o abandonás, la partida incompleta no se guardará.
-            </p>
-
-
-            <div class="acciones-modal">
-
-
-                <button
-                    type="button"
-                    id="boton-continuar"
-                    class="boton boton-secundario"
-                >
-                    Continuar jugando
-                </button>
-
-
-                <button type="button" id="boton-confirmar-reinicio" class="boton boton-secundario">
-                    Reiniciar la partida actual
-                </button>
-
-                <button
-                    type="button"
-                    id="boton-abandonar"
-                    class="boton boton-principal"
-                >
-                    Abandonar y comenzar una nueva
-                </button>
-
-
+        <!-- MODAL DE RANKING -->
+        <div id="modal-ranking" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-ranking">
+            <div class="contenido-modal">
+                <h2 id="titulo-ranking">Ranking</h2>
+                <div class="controles-ranking">
+                    <label for="orden-ranking">Ordenar por</label>
+                    <select id="orden-ranking">
+                        <option value="puntaje">Puntaje</option>
+                        <option value="fecha">Fecha</option>
+                        <option value="duracion">Duración</option>
+                        <option value="nivel">Nivel</option>
+                    </select>
+                </div>
+                <p id="aviso-ranking" role="status"></p>
+                <div id="lista-ranking" class="lista-ranking"></div>
+                <div class="acciones-modal">
+                    <button type="button" id="boton-borrar-ranking" class="boton boton-secundario">Borrar historial</button>
+                    <button type="button" id="boton-cerrar-ranking" class="boton boton-secundario">Cerrar</button>
+                </div>
             </div>
-
-
         </div>
-
-    </div>
-
-
-
-    <!-- =========================================
-         FOOTER
-         ========================================= -->
-
-    <footer class="pie-pagina">
-
-        <nav
-            class="navegacion-pie"
-            aria-label="Navegación del sitio"
-        >
-
-            <a href="pages/contact.html">
-                Contacto
-            </a>
-
-
-            <a
-                href="https://github.com/CabralPedro1/cabral_pedro_daw_examen_final"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                GitHub
-            </a>
-
-        </nav>
-
-
-        <p>
-            Memotest Discografía Redonda - 2026
-        </p>
-
-    </footer>
-
-
-
-    <!-- =========================================
-         JAVASCRIPT
-         ========================================= -->
-
-    <script src="js/validation.js"></script>
-
-    <script src="js/board.js"></script>
-
-    <script src="js/game.js"></script>
-
-    <script src="js/ui.js"></script>
-
-    <script src="js/storage.js"></script>
-
-    <script src="js/ranking.js"></script>
-
-    <script src="js/main.js"></script>
-
-
-</body>
-
+        <!-- MODAL CONFIRMAR BORRADO -->
+        <div id="modal-confirmar-borrado" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-borrar-ranking">
+            <div class="contenido-modal">
+                <h2 id="titulo-borrar-ranking">¿Borrar ranking?</h2>
+                <p>Se eliminarán todos los resultados guardados. Esta acción no se puede deshacer.</p>
+                <div class="acciones-modal">
+                    <button type="button" id="boton-confirmar-borrado" class="boton boton-principal">Borrar historial</button>
+                    <button type="button" id="boton-cancelar-borrado" class="boton boton-secundario">Cancelar</button>
+                </div>
+            </div>
+        </div>
+        <!-- MODAL DE REINICIO -->
+        <div id="modal-reinicio" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-reinicio">
+            <div class="contenido-modal">
+                <h2 id="titulo-reinicio">¿Qué querés hacer con la partida?</h2>
+                <p>Si reiniciás o abandonás, la partida incompleta no se guardará.</p>
+                <div class="acciones-modal">
+                    <button type="button" id="boton-continuar" class="boton boton-secundario">Continuar jugando</button>
+                    <button type="button" id="boton-confirmar-reinicio" class="boton boton-secundario">Reiniciar la partida actual</button>
+                    <button type="button" id="boton-abandonar" class="boton boton-principal">Abandonar y comenzar una nueva</button>
+                </div>
+            </div>
+        </div>
+        <!-- FOOTER -->
+        <footer class="pie-pagina">
+            <nav class="navegacion-pie" aria-label="Navegación del sitio">
+                <a href="pages/contacto.html">Contacto</a>
+                <a href="https://github.com/CabralPedro1/cabral_pedro_daw_examen_final" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://cabralpedro1.github.io/cabral_pedro_daw_examen_final/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+            </nav>
+            <p>Memotest Discografía Redonda - 2026</p>
+        </footer>
+        <!-- JAVASCRIPT -->
+        <!-- Primero se cargan las funciones compartidas; principal.js conecta los eventos al final. -->
+        <script src="js/validaciones.js"></script>
+        <script src="js/tablero.js"></script>
+        <script src="js/juego.js"></script>
+        <script src="js/interfaz.js"></script>
+        <script src="js/almacenamiento.js"></script>
+        <script src="js/ranking.js"></script>
+        <script src="js/preferencias.js"></script>
+        <script src="js/progresivo.js"></script>
+        <script src="js/puntaje.js"></script>
+        <script src="js/principal.js"></script>
+        <script src="js/accesibilidad.js"></script>
+    </body>
 </html>

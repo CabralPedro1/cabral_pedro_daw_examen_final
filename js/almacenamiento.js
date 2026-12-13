@@ -1,8 +1,9 @@
 'use strict';
 
-/* Persistir únicamente el historial de partidas completas. */
+/* Acceso protegido a localStorage. Comunica errores sin ventanas bloqueantes. */
 var errorAlmacenamiento = '';
 
+/* Recupera JSON del navegador. Si está corrupto o inaccesible, informa el error sin detener el juego. */
 function leerHistorial(clave) {
     var datos;
 
@@ -12,6 +13,7 @@ function leerHistorial(clave) {
         if (!Array.isArray(datos)) {
             throw new Error('Formato de historial inválido');
         }
+
         return datos;
     } catch (error) {
         errorAlmacenamiento = 'No se pudo leer el historial guardado.';
@@ -19,6 +21,7 @@ function leerHistorial(clave) {
     }
 }
 
+/* Puede fallar por permisos o espacio; el resultado indica si realmente se guardó. */
 function escribirHistorial(clave, ranking) {
     errorAlmacenamiento = '';
     try {

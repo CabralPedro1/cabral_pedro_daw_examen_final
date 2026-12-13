@@ -12,10 +12,7 @@ body {
     min-height: 100vh;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font: inherit;
 }
 
@@ -34,7 +31,6 @@ a {
     text-decoration: none;
 }
 
-ul,
-ol {
+ul, ol {
     list-style: none;
 }
